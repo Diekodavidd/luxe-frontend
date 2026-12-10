@@ -1,0 +1,28 @@
+// Where the engraving sits on each product photo. x/y are the plate centre as % of the photo,
+// w/h the plate size in cqw (1cqw = 1% of photo width) so text scales with the photo.
+export const PLATES = {"necklace-bar-gold": {"ar": 1.1679, "x": 49.7, "y": 89.9, "w": 50.0, "h": 6.42, "rot": 0, "two": 0, "tone": "gold"}, "necklace-bar-silver": {"ar": 1.1348, "x": 50.5, "y": 87.0, "w": 56.0, "h": 6.61, "rot": 0, "two": 0, "tone": "silver"}, "necklace-disc-gold": {"ar": 0.6737, "x": 50.0, "y": 76.5, "w": 26.0, "h": 28.2, "rot": 0, "two": 1, "tone": "gold"}, "necklace-disc-silver": {"ar": 0.7712, "x": 40.0, "y": 64.5, "w": 23.0, "h": 20.75, "rot": 0, "two": 1, "tone": "silver"}, "necklace-cross-gold": {"ar": 1.1096, "x": 58.5, "y": 69.6, "w": 30.0, "h": 4.96, "rot": 0, "two": 0, "tone": "gold", "nameOnly": 1, "wt": 600}, "necklace-cross-silver": {"ar": 0.935, "x": 61.5, "y": 74.6, "w": 38.0, "h": 5.88, "rot": 0, "two": 0, "tone": "silver", "nameOnly": 1, "wt": 600}, "pendant-cross-gold": {"ar": 0.5825, "x": 48.5, "y": 72.5, "w": 72.1, "h": 8.0, "rot": 90, "two": 0, "tone": "gold", "nameOnly": 1, "wt": 600}, "pendant-cross-silver": {"ar": 0.67, "x": 51.0, "y": 65.5, "w": 53.73, "h": 7.5, "rot": 90, "two": 0, "tone": "silver", "nameOnly": 1, "wt": 600}, "bracelet-slider-gold": {"ar": 0.84, "x": 49.6, "y": 91.5, "w": 48.0, "h": 4.76, "rot": 0, "two": 0, "tone": "gold"}, "bracelet-slider-silver": {"ar": 1.0499, "x": 48.4, "y": 94.0, "w": 40.0, "h": 3.33, "rot": 0, "two": 0, "tone": "silver"}, "bracelet-curb-gold": {"ar": 1.1976, "x": 50.0, "y": 88.0, "w": 50.0, "h": 3.34, "rot": 0, "two": 0, "tone": "gold"}, "bracelet-curb-silver": {"ar": 1.2739, "x": 50.5, "y": 92.5, "w": 50.0, "h": 3.14, "rot": 0, "two": 0, "tone": "silver"}, "bracelet-extender-gold": {"ar": 1.1096, "x": 48.7, "y": 94.3, "w": 46.0, "h": 4.51, "rot": 0, "two": 0, "tone": "gold"}, "bracelet-id-silver": {"ar": 1.0667, "x": 52.0, "y": 75.8, "w": 36.0, "h": 6.09, "rot": -3, "two": 0, "tone": "silver"}, "ring-twist-gold": {"ar": 0.6825, "x": 38.5, "y": 60.0, "w": 19.0, "h": 12.45, "rot": -14, "two": 0, "tone": "gold", "wt": 600, "fine": 1}, "ring-twist-silver": {"ar": 0.7562, "x": 41.5, "y": 53.5, "w": 19.0, "h": 11.24, "rot": -14, "two": 0, "tone": "silver", "wt": 600, "fine": 1}, "dogtag-bone-gold": {"ar": 1.3722, "x": 50.0, "y": 60.0, "w": 46.0, "h": 14.58, "rot": 0, "two": 1, "tone": "gold"}, "dogtag-bone-silver": {"ar": 1.3746, "x": 50.0, "y": 60.0, "w": 46.0, "h": 14.55, "rot": 0, "two": 1, "tone": "silver"}, "luggage-tag-brown": {"ar": 1.919, "x": 66.0, "y": 50.0, "w": 50.0, "h": 15.63, "rot": 0, "two": 1, "tone": "brown"}, "luggage-tag-white": {"ar": 1.6187, "x": 63.0, "y": 52.0, "w": 50.0, "h": 18.53, "rot": 0, "two": 1, "tone": "white"}, "keychain-white": {"ar": 0.575, "x": 47.0, "y": 64.0, "w": 34.0, "h": 34.78, "rot": 0, "two": 1, "tone": "white"}};
+const TONES = {
+  gold:   { d: 'rgba(66,42,6,.96)', c: 'rgba(104,70,18,.82)',  hi: '0 1px 0 rgba(255,244,205,.55)' },
+  silver: { d: 'rgba(28,34,44,.96)', c: 'rgba(58,66,76,.80)',   hi: '0 1px 0 rgba(255,255,255,.7)' },
+  brown:  { d: 'rgba(30,14,4,.9)', c: 'rgba(38,20,9,.78)',    hi: '0 1px 0 rgba(255,200,150,.18)' },
+  white:  { d: 'rgba(50,42,34,.9)', c: 'rgba(66,58,50,.78)',   hi: '0 1px 0 rgba(255,255,255,.6)' },
+};
+const FAM = { script: ["'Dancing Script',cursive", .5], classic: ["'Playfair Display',serif", .55], modern: ["Jost,sans-serif", .58] };
+const SYM = { heart: '♥', cross: '†', star: '★', none: '' };
+export const photoKey = (url) => String(url || '').split('/').pop().replace(/\.[a-z]+$/i, '');
+// Inline style strings for the overlay box and its lines, or null when the photo has no known plate.
+export function plateFor(key, text, date, icon, font) {
+  const p = PLATES[key]; if (!p) return null;
+  const [fam, k] = FAM[font] || FAM.script; const tn = TONES[p.tone] || TONES.gold;
+  const t = (text || '').trim() || 'Your words'; const d = p.nameOnly ? '' : (date || '').trim(); const sym = p.nameOnly ? '' : (SYM[icon] || '');
+  let l1 = t, l2 = '', fs1, fs2 = 0;
+  if (p.two) {
+    l2 = [d, sym].filter(Boolean).join('  ');
+    fs1 = Math.min(p.h * (l2 ? .46 : .7), p.w / (t.length * k)); fs2 = l2 ? Math.min(fs1 * .62, p.w / Math.max(1, l2.length * .62)) : 0;
+  } else {
+    l1 = [t, d && '· ' + d, sym].filter(Boolean).join(' ');
+    fs1 = Math.min(p.h * (p.fine ? .72 : .78), p.w / (l1.length * k * .95));
+  }
+  const box = 'position:absolute;left:' + p.x + '%;top:' + p.y + '%;width:' + p.w + 'cqw;height:' + p.h + 'cqw;transform:translate(-50%,-50%) rotate(' + p.rot + 'deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;overflow:visible;font-family:' + fam + ';color:' + tn.c + ';text-shadow:' + tn.hi + ';mix-blend-mode:multiply;letter-spacing:.01em;line-height:1.05;white-space:nowrap';
+  return { box, l1, l2, s1: 'font-size:' + fs1.toFixed(2) + 'cqw', s2: 'font-size:' + fs2.toFixed(2) + 'cqw;margin-top:.15em;opacity:.9', has2: !!l2, ar: p.ar };
+}
